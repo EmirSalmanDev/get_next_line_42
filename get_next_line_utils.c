@@ -6,7 +6,7 @@
 /*   By: esalman <esalman@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/04 15:04:07 by esalman           #+#    #+#             */
-/*   Updated: 2026/02/04 15:18:12 by esalman          ###   ########.fr       */
+/*   Updated: 2026/02/04 16:45:06 by esalman          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,4 +69,42 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	}
 	sub[i] = '\0';
 	return (sub);
+}
+
+char	*ft_strdup(const char *s1)
+{
+	int		length;
+	int		i;
+	char	*loc;
+
+	i = 0;
+	length = ft_strlen(s1) + 1;
+	loc = malloc(1 * length);
+	if (!loc)
+		return (0);
+	while (s1[i] != '\0')
+	{
+		loc[i] = s1[i];
+		i++;
+	}
+	loc[i] = '\0';
+	return (loc);
+}
+
+char	*ft_strchr(const char *s, int c)
+{
+	int				i;
+	unsigned char	casted_c;
+
+	casted_c = (unsigned char)c;
+	i = 0;
+	while (s[i] != '\0')
+	{
+		if (casted_c == s[i])
+			return ((char *)&s[i]);
+		i++;
+	}
+	if (casted_c == s[i])
+		return ((char *)&s[i]);
+	return (0);
 }

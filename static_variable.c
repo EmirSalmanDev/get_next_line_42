@@ -47,12 +47,9 @@ int	main(void)
 	normal_degisken_testi();
 	normal_degisken_testi();
 	normal_degisken_testi();
-
 	printf("\n-----------------------------\n\n");
-
 	static_degisken_testi();
 	static_degisken_testi();
 	static_degisken_testi();
-
 	return (0);
 }
