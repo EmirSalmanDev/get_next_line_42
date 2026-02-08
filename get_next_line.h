@@ -6,7 +6,7 @@
 /*   By: esalman <esalman@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/04 15:15:39 by esalman           #+#    #+#             */
-/*   Updated: 2026/02/04 16:45:15 by esalman          ###   ########.fr       */
+/*   Updated: 2026/02/08 20:07:15 by esalman          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 #  define BUFFER_SIZE 50
 # endif
 
+# include <stdlib.h>
 # include <unistd.h>
 
 char	*get_next_line(int fd);
