@@ -6,7 +6,7 @@
 /*   By: esalman <esalman@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/04 15:15:07 by esalman           #+#    #+#             */
-/*   Updated: 2026/02/04 16:46:34 by esalman          ###   ########.fr       */
+/*   Updated: 2026/02/08 19:23:47 by esalman          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,10 @@ static char	*fill_stash_until_n(int fd, char *static_stash)
 	int		bytes_read;
 	char	*temp;
 
-	// ft_strchr patlıyo
 	if (!static_stash)
 		static_stash = ft_strdup("");
+	if (!static_stash)
+		return (NULL);
 	bytes_read = 1;
 	while (!ft_strchr(static_stash, '\n') && bytes_read != 0)
 	{
@@ -34,6 +35,8 @@ static char	*fill_stash_until_n(int fd, char *static_stash)
 		temp = static_stash;
 		static_stash = ft_strjoin(temp, buffer);
 		free(temp);
+		if (!static_stash)
+			return (NULL);
 	}
 	return (static_stash);
 }
@@ -43,16 +46,22 @@ static char	*split_stash_and_line(char **static_stash)
 	char	*line;
 	char	*temp_stash;
 	int		i;
+	int		len;
 
+	if (!*static_stash || **static_stash == '\0')
+		return (NULL);
 	i = 0;
 	while ((*static_stash)[i] && (*static_stash)[i] != '\n')
 		i++;
 	line = ft_substr(*static_stash, 0, i + ((*static_stash)[i] == '\n'));
 	temp_stash = *static_stash;
-	*static_stash = ft_substr(temp_stash, i + (temp_stash[i] == '\n'),
-			ft_strlen(temp_stash));
+	len = ft_strlen(temp_stash);
+	if ((*static_stash)[i] == '\n')
+		*static_stash = ft_substr(temp_stash, i + 1, len - (i + 1));
+	else
+		*static_stash = ft_substr(temp_stash, i, len - i);
 	free(temp_stash);
-	if (*static_stash && **static_stash == '\0') // EOF
+	if (!*static_stash || **static_stash == '\0')
 	{
 		free(*static_stash);
 		*static_stash = NULL;
@@ -71,5 +80,10 @@ char	*get_next_line(int fd)
 	if (!static_stash)
 		return (NULL);
 	line = split_stash_and_line(&static_stash);
+	if (!line && static_stash)
+	{
+		free(static_stash);
+		static_stash = NULL;
+	}
 	return (line);
 }
