@@ -98,6 +98,19 @@ close(fd);
 * `make fclean` → remove objects + library
 * `make re`     → rebuild project
 
+## Memory Safety Note
+
+Although the algorithm is **logically BUFFER_SIZE independent**, the implementation uses stack allocation for the read buffer:
+
+```c
+char buffer[BUFFER_SIZE + 1];
+```
+
+This means:
+
+* Very large `BUFFER_SIZE` values (e.g. 10,000,000) may cause **stack overflow**
+* This leads to **segmentation fault / undefined behavior**
+
 ## Technical Choices
 
 * Static memory model for persistent buffer
