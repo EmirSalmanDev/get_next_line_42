@@ -6,14 +6,13 @@
 /*   By: esalman <esalman@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/09 15:01:16 by esalman           #+#    #+#             */
-/*   Updated: 2026/02/09 15:11:50 by esalman          ###   ########.fr       */
+/*   Updated: 2026/02/09 19:45:13 by esalman          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 #include <fcntl.h>
 #include <stdio.h>
-#include <stdlib.h>
 
 int	main(void)
 {
