@@ -1,6 +1,24 @@
-*This project has been created as part of the 42 curriculum by esalman.*
+_This project has been created as part of the 42 curriculum by esalman._
 
-# get_next_line
+<div align="center">
+  <a href="https://github.com/EmirSalmanDev/get_next_line_42">
+    <img src="https://github.com/ayogun/42-project-badges/blob/main/badges/get_next_linee.png" alt="GET_NEXT_LINE Logo" width="200">
+  </a>
+
+  <h1>GET_NEXT_LINE</h1>
+
+  <p>
+    <b>Read a file descriptor line by line — like a civilized person.</b>
+  </p>
+
+  <p>
+    <img alt="42 badge" src="https://img.shields.io/badge/42-Project-black?style=for-the-badge" />
+    <img alt="Language C" src="https://img.shields.io/badge/Language-C-blue?style=for-the-badge&logo=c" />
+    <img alt="Score" src="https://img.shields.io/badge/Score-100-success?style=for-the-badge" />
+  </p>
+</div>
+
+---
 
 
 ## Description
